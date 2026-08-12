@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import './App.css'
 
 import { data as defaultData } from './data.ts'
-import { init } from './init.ts'
+import { adjustHeight } from './init.ts'
 import { pageDimensions } from './dimensions.ts'
 
 import { Education } from './components/Education.tsx'
@@ -33,7 +33,7 @@ const DEFAULT_APP_DATA: AppData = {
 }
 
 export function App() {
-	useLayoutEffect(init, [])
+	useLayoutEffect(adjustHeight, [])
 
 	const [data, setData] = useState<AppData>(DEFAULT_APP_DATA)
 	const [photoSrc, setPhotoSrc] = useState(() => DEFAULT_PHOTO_SRC)
@@ -49,6 +49,11 @@ export function App() {
 
 		return () => URL.revokeObjectURL(objectUrl)
 	}, [data.photo])
+
+	useEffect(() => {
+		const title = `${data.data.fullName} · ${data.data.tagline} · CV`
+		document.title = title
+	}, [data.data.fullName, data.data.tagline])
 
 	const { fullName, tagline, contactInfo, experience, education, misc } = data.data
 

@@ -1,13 +1,6 @@
-import { data } from './data.ts'
 import { pageDimensions } from './dimensions.ts'
 
-export function init() {
-	const title = `${data.fullName} · ${data.tagline} · CV`
-	document.title = title
-	adjustHeight()
-}
-
-function adjustHeight(): void {
+export function adjustHeight(): void {
 	const CLASS_NAME = 'margin-adjustable'
 	const PROPERTY = '--margin-adjustable-gap'
 
