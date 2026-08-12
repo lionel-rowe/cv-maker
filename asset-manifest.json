@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/cv-maker/static/css/main.fc986d50.css",
-    "main.js": "/cv-maker/static/js/main.f560ef8d.js",
+    "main.js": "/cv-maker/static/js/main.6f56d82c.js",
     "index.html": "/cv-maker/index.html",
     "main.fc986d50.css.map": "/cv-maker/static/css/main.fc986d50.css.map",
-    "main.f560ef8d.js.map": "/cv-maker/static/js/main.f560ef8d.js.map"
+    "main.6f56d82c.js.map": "/cv-maker/static/js/main.6f56d82c.js.map"
   },
   "entrypoints": [
     "static/css/main.fc986d50.css",
-    "static/js/main.f560ef8d.js"
+    "static/js/main.6f56d82c.js"
   ]
 }
