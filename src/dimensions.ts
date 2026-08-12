@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-const a4 = [210, 297]
+const a4 = [210, 297] as const
 const scale = 3.5
 
 export const pageDimensions: CSSProperties = {

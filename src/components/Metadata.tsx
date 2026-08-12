@@ -1,6 +1,6 @@
 import { Fragment as _ } from 'react'
 
-type MetadataProps = { keywords: string[]; hiddenText: string | null }
+type MetadataProps = { keywords: string[]; hiddenText?: string | null }
 
 export function Metadata(props: MetadataProps) {
 	const { keywords, hiddenText } = props

@@ -1,50 +1,75 @@
-export type DateLike = Date | string | null
-export type DateRange = [start: DateLike, end: DateLike]
+import { z } from 'zod'
 
-export type ExperienceRole = {
-	jobTitle: string
-	dates: (DateRange | string)[] | null
-	responsibilities: string[]
-}
+export const DateLike = z.union([z.date(), z.string(), z.null()])
+export type DateLike = z.infer<typeof DateLike>
 
-type ExperienceCompanyMultipleRole = {
-	companyName: string | null
-	title?: string
-	roles: [ExperienceRole, ExperienceRole, ...ExperienceRole[]]
-}
+export const DateRange = z.tuple([DateLike, DateLike])
+export type DateRange = z.infer<typeof DateRange>
 
-type ExperienceCompanySingleRole = {
-	companyName: string | null
-	title?: undefined
-	roles: [ExperienceRole]
-}
+export const ExperienceRole = z.object({
+	jobTitle: z.string(),
+	dates: z.array(z.union([DateRange, z.string()])).nullable(),
+	responsibilities: z.array(z.string()),
+})
+export type ExperienceRole = z.infer<typeof ExperienceRole>
 
-export type ExperienceCompany = ExperienceCompanySingleRole | ExperienceCompanyMultipleRole
+const ExperienceCompanyMultipleRole = z.object({
+	companyName: z.string().nullish(),
+	title: z.string().optional(),
+	roles: z.tuple([ExperienceRole, ExperienceRole]).rest(ExperienceRole),
+})
+type ExperienceCompanyMultipleRole = z.infer<typeof ExperienceCompanyMultipleRole>
 
-export type EducationItem = {
-	qualification: string
-	schoolName: string | null
-	details: string[]
-	dates: (DateRange | string)[] | null
-	isDegree?: boolean
-}
+const ExperienceCompanySingleRole = z.object({
+	companyName: z.string().nullish(),
+	title: z.undefined().optional(),
+	roles: z.tuple([ExperienceRole]),
+})
+type ExperienceCompanySingleRole = z.infer<typeof ExperienceCompanySingleRole>
 
-export type ContactInfoData = {
-	phone: string
-	email: string
-	github: string | null
-	linkedin: string | null
-	homepage: string | null
-}
+export const ExperienceCompany = z.union([
+	ExperienceCompanySingleRole,
+	ExperienceCompanyMultipleRole,
+])
+export type ExperienceCompany = z.infer<typeof ExperienceCompany>
 
-export type ResumeData = {
-	fullName: string
-	tagline: string
-	photo: string
-	keywords: string[]
-	hiddenText: string | null
-	contactInfo: ContactInfoData
-	experience: ExperienceCompany[]
-	education: EducationItem[]
-	misc: string[]
+export const EducationItem = z.object({
+	qualification: z.string(),
+	schoolName: z.string().nullable(),
+	details: z.array(z.string()),
+	dates: z.array(z.union([DateRange, z.string()])).nullable(),
+	isDegree: z.boolean().optional(),
+})
+export type EducationItem = z.infer<typeof EducationItem>
+
+export const ContactInfoData = z.object({
+	phone: z.string(),
+	email: z.string(),
+	github: z.string().nullish(),
+	linkedin: z.string().nullish(),
+	homepage: z.string().nullish(),
+})
+export type ContactInfoData = z.infer<typeof ContactInfoData>
+
+export const ResumeData = z.object({
+	fullName: z.string(),
+	tagline: z.string(),
+	keywords: z.array(z.string()),
+	hiddenText: z.string().nullish(),
+	contactInfo: ContactInfoData,
+	experience: z.array(ExperienceCompany),
+	education: z.array(EducationItem),
+	misc: z.array(z.string()),
+})
+export type ResumeData = z.infer<typeof ResumeData>
+
+export const AppStyles = z.object({
+	accentColor: z.string(),
+})
+export type AppStyles = z.infer<typeof AppStyles>
+
+export type AppData = {
+	styles: AppStyles
+	data: ResumeData
+	photo: File | null
 }

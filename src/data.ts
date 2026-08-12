@@ -1,20 +1,13 @@
 import type { ResumeData } from './types.ts'
 
-export const data = {
+export const data: ResumeData = {
 	fullName: 'Juana Langworth',
 	tagline: 'Data Wrangler',
 	keywords: ['data wrangling', 'data analysis', 'data visualization'],
 
-	hiddenText: null,
-
-	photo: 'placeholder.svg',
-
 	contactInfo: {
-		github: 'juana-langworth',
-		linkedin: 'https://www.linkedin.com/in/juana-langworth/',
 		phone: '+44 8888 888 888',
 		email: 'juana.langworth@gmail.com',
-		homepage: 'https://www.juanalangworth.com',
 	},
 
 	experience: [
@@ -176,4 +169,4 @@ export const data = {
 		'Process improvement and documentation',
 		'Research support, communication, and stakeholder coordination',
 	],
-} satisfies ResumeData
+}

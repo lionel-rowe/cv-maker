@@ -18,9 +18,9 @@ function adjustHeight(): void {
 	}
 
 	const targetHeight = Number(pageDimensions.height)
-	$page.style.height = '0'
+	$page.style.setProperty('--page-height', '0')
 
-	const actualHeight = $page.scrollHeight //Math.max($page.scrollHeight, $page.offsetHeight);
+	const actualHeight = $page.scrollHeight // Math.max($page.scrollHeight, $page.offsetHeight);
 
 	const currentGap = parseFloat(
 		getComputedStyle(document.documentElement).getPropertyValue(PROPERTY),
@@ -40,5 +40,5 @@ function adjustHeight(): void {
 
 	document.documentElement.style.setProperty(PROPERTY, `${gap}px`)
 
-	$page.style.height = `${targetHeight}px`
+	$page.style.setProperty('--page-height', `${targetHeight}px`)
 }

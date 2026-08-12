@@ -12,11 +12,13 @@
 	--border-thickness: 5px;
 	--heading-border-length: 15px;
 	--content-border-length: 100%;
-	--accent-color: #762bfa;
+	--accent-color: gray;
 	--col1-width: 8%;
 	--col2-width: calc(100% - var(--col1-width));
 	--small-space: 8px;
 	--margin-adjustable-gap: 0px;
+
+	tab-size: 4;
 }
 
 a {
@@ -31,6 +33,9 @@ a:hover {
 .page {
 	background: #fff;
 	padding: var(--page-margin);
+
+	width: var(--page-width);
+	height: var(--page-height);
 }
 
 .header {
@@ -282,4 +287,33 @@ ul.block-list li {
 	mask-repeat: no-repeat;
 	mask-position: start;
 	mask-size: contain;
+}
+
+@media print {
+	.input-form {
+		display: none;
+	}
+}
+
+.input-form {
+	margin: 2rem;
+	max-width: 100ch;
+
+	textarea {
+		width: 100%;
+		height: 10rem;
+		font-family: monospace;
+		font-size: 0.8rem;
+	}
+}
+
+.form-group {
+	margin-block: 1rem;
+	label {
+		display: block;
+		margin-bottom: 0.2em;
+		font-size: 0.7em;
+		font-weight: bold;
+		color: rgb(72, 102, 155);
+	}
 }
