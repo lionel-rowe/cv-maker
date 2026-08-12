@@ -1,0 +1,74 @@
+{
+	"name": "cv",
+	"version": "0.1.0",
+	"private": true,
+	"exports": {},
+	"lock": false,
+	"nodeModulesDir": "auto",
+	"tasks": {
+		"start": "deno run -A ./scripts/run-cra.ts start",
+		"build": "deno run -A ./scripts/run-cra.ts build",
+		"test": "deno run -A ./scripts/run-cra.ts test",
+		"eject": "deno run -A ./scripts/run-cra.ts eject",
+		"check": "deno run -A npm:typescript@5.9.3/bin/tsc --noEmit"
+	},
+	"imports": {
+		"@std/jsonc": "jsr:@std/jsonc@^1.0.2",
+		"react": "npm:react@19.2.5",
+		"react/jsx-runtime": "npm:react@19.2.5/jsx-runtime",
+		"react/jsx-dev-runtime": "npm:react@19.2.5/jsx-dev-runtime",
+		"react-dom": "npm:react-dom@19.2.5",
+		"react-scripts": "npm:react-scripts@5.0.1",
+		"string-dedent": "npm:string-dedent@3.0.2",
+		"@fortawesome/fontawesome-svg-core": "npm:@fortawesome/fontawesome-svg-core@7.2.0",
+		"@fortawesome/free-brands-svg-icons": "npm:@fortawesome/free-brands-svg-icons@7.2.0",
+		"@fortawesome/free-solid-svg-icons": "npm:@fortawesome/free-solid-svg-icons@7.2.0",
+		"@fortawesome/react-fontawesome": "npm:@fortawesome/react-fontawesome@3.3.0",
+		"typescript": "npm:typescript@5.9.3",
+		"@types/react": "npm:@types/react@19.2.2",
+		"@types/react-dom": "npm:@types/react-dom@19.2.2",
+		"@types/node": "npm:@types/node@24.10.0"
+	},
+	"cra": {
+		"eslintConfig": {
+			"extends": "react-app"
+		},
+		"browserslist": [
+			">0.2%",
+			"not dead",
+			"not ie <= 11",
+			"not op_mini all"
+		]
+	},
+	"fmt": {
+		"semiColons": false,
+		"useTabs": true,
+		"lineWidth": 120,
+		"indentWidth": 4,
+		"singleQuote": true,
+		"proseWrap": "preserve",
+		"exclude": []
+	},
+	"compilerOptions": {
+		"lib": [
+			"dom",
+			"dom.iterable",
+			"esnext",
+			"deno.ns"
+		],
+		"skipLibCheck": true,
+		"strict": true,
+		"noFallthroughCasesInSwitch": true,
+		"module": "esnext",
+		"jsx": "preserve"
+	},
+	"lint": {
+		"exclude": [],
+		"rules": {
+			"tags": ["recommended"],
+			"exclude": ["jsx-curly-braces"],
+			"include": []
+		}
+	},
+	"exclude": []
+}
