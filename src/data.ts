@@ -7,7 +7,7 @@ export const data = {
 
 	hiddenText: null,
 
-	photo: '/placeholder.svg',
+	photo: 'placeholder.svg',
 
 	contactInfo: {
 		github: 'juana-langworth',

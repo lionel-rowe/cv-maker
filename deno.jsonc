@@ -10,10 +10,15 @@
 		"build": "deno run -A ./scripts/run-cra.ts build",
 		"test": "deno run -A ./scripts/run-cra.ts test",
 		"eject": "deno run -A ./scripts/run-cra.ts eject",
-		"check": "deno run -A npm:typescript@5.9.3/bin/tsc --noEmit"
+		"check": "deno run -A npm:typescript@5.9.3/bin/tsc --noEmit",
+		"deploy": {
+			"command": "gh-pages -d build",
+			"dependencies": ["build"]
+		}
 	},
 	"imports": {
 		"@std/jsonc": "jsr:@std/jsonc@^1.0.2",
+		"@std/path": "jsr:@std/path@^1.1.6",
 		"react": "npm:react@19.2.5",
 		"react/jsx-runtime": "npm:react@19.2.5/jsx-runtime",
 		"react/jsx-dev-runtime": "npm:react@19.2.5/jsx-dev-runtime",

@@ -16,6 +16,8 @@ import { library } from '@fortawesome/fontawesome-svg-core'
 import { fab } from '@fortawesome/free-brands-svg-icons'
 import { fas } from '@fortawesome/free-solid-svg-icons'
 
+declare const process: { env: { PUBLIC_URL: string } }
+
 library.add(fas, fab)
 
 export function App() {
@@ -23,12 +25,14 @@ export function App() {
 
 	const { fullName, tagline, contactInfo, experience, education, misc } = data
 
+	const photo = new URL(data.photo, new URL(process.env.PUBLIC_URL + '/', location.href)).href
+
 	return (
 		<div className='container'>
 			<div className='page' style={pageDimensions} tabIndex={0}>
 				<header className='header'>
 					<div className='photo-info'>
-						<Photo src={data.photo} alt={`${fullName}'s photo`} />
+						<Photo src={photo} alt={`${fullName}'s photo`} />
 					</div>
 					<div className='name-info'>
 						<h1>{fullName}</h1>

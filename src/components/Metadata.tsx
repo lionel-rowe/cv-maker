@@ -1,7 +1,6 @@
 import { Fragment as _ } from 'react'
-import dedent from 'string-dedent'
 
-type MetadataProps = { keywords: string[]; hiddenText: string }
+type MetadataProps = { keywords: string[]; hiddenText: string | null }
 
 export function Metadata(props: MetadataProps) {
 	const { keywords, hiddenText } = props
