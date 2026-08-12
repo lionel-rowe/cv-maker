@@ -167,6 +167,7 @@ export const data = {
 				'First-class honours',
 			],
 			dates: [['2009-09', '2012-07']],
+			isDegree: true,
 		},
 	],
 

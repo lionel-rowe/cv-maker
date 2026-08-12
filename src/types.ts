@@ -3,7 +3,7 @@ export type DateRange = [start: DateLike, end: DateLike]
 
 export type ExperienceRole = {
 	jobTitle: string
-	dates: DateRange[]
+	dates: (DateRange | string)[] | null
 	responsibilities: string[]
 }
 
@@ -23,17 +23,18 @@ export type ExperienceCompany = ExperienceCompanySingleRole | ExperienceCompanyM
 
 export type EducationItem = {
 	qualification: string
-	schoolName: string
+	schoolName: string | null
 	details: string[]
-	dates: DateRange[]
+	dates: (DateRange | string)[] | null
+	isDegree?: boolean
 }
 
 export type ContactInfoData = {
-	github: string
-	linkedin: string
 	phone: string
 	email: string
-	homepage: string
+	github: string | null
+	linkedin: string | null
+	homepage: string | null
 }
 
 export type ResumeData = {

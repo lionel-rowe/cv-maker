@@ -12,7 +12,9 @@ export function Education({ items = [] }: EducationProps) {
 			<Heading>Education</Heading>
 			<Content>
 				{items.map((x, i) => {
-					const { dates, details, schoolName, qualification } = x
+					const { dates, details, schoolName, qualification, isDegree } = x
+
+					const decoration = isDegree ? 'degree.svg' : undefined
 
 					return (
 						<XpItem
@@ -21,6 +23,7 @@ export function Education({ items = [] }: EducationProps) {
 							details={details}
 							orgName={schoolName}
 							title={qualification}
+							decoration={decoration}
 						/>
 					)
 				})}

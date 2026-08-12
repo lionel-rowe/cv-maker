@@ -22,9 +22,14 @@ export function ContactInfo({ info }: ContactInfoProps) {
 			<div>
 				<Icon icon='phone' alt='Phone' /> <a href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a>
 			</div>
-			<div>
-				<Icon icon={['fab', 'github']} alt='GitHub' /> <a href={`https://github.com/${github}`}>{github}</a>
-			</div>
+			{github
+				? (
+					<div>
+						<Icon icon={['fab', 'github']} alt='GitHub' />{' '}
+						<a href={`https://github.com/${github}`}>{github}</a>
+					</div>
+				)
+				: null}
 		</div>
 	)
 }

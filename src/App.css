@@ -12,7 +12,7 @@
 	--border-thickness: 5px;
 	--heading-border-length: 15px;
 	--content-border-length: 100%;
-	--accent-color: #f50057;
+	--accent-color: #762bfa;
 	--col1-width: 8%;
 	--col2-width: calc(100% - var(--col1-width));
 	--small-space: 8px;
@@ -261,4 +261,25 @@ ul.block-list li {
 
 .more-triangle {
 	font-size: 0.8em;
+}
+
+.xp-item {
+	display: flex;
+}
+
+.xp-item-inner {
+	flex: 0 1 100%;
+}
+
+.xp-item-decoration {
+	padding-right: 0.8rem;
+	width: 2rem;
+	height: 1.3rem;
+	line-height: 0;
+	float: left;
+	margin: -0.2em -0.3em -0.9em 0;
+	background: var(--accent-color);
+	mask-repeat: no-repeat;
+	mask-position: start;
+	mask-size: contain;
 }

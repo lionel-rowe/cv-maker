@@ -2,7 +2,9 @@ import type { DateLike, DateRange } from './types.ts'
 
 const MAX_DATE_VALUE = Number(binarySearchByCondition((n) => !Number.isNaN(new Date(Number(n)).valueOf())))
 
-export function formatDateRanges(ranges: DateRange[]): string {
+export function formatDateRanges(ranges: (DateRange | string)[] | null): string {
+	if (ranges == null || !ranges.length) return ''
+
 	return ranges
 		.toSorted((a_, b_) => {
 			const [a, b] = [a_, b_].map(([start]) => hydrateDate(start).valueOf())
@@ -10,7 +12,15 @@ export function formatDateRanges(ranges: DateRange[]): string {
 			return a - b
 		})
 		.map(
-			([start, end]) => `${formatDate(start)} → ${formatDate(end)}`,
+			(x) => {
+				if (typeof x === 'string') {
+					return formatDate(x)
+				}
+
+				const [start, end] = x
+
+				return `${formatDate(start)} → ${formatDate(end)}`
+			},
 		)
 		.join('; ')
 }
@@ -29,6 +39,8 @@ function hydrateDate(date: DateLike): Date {
 }
 
 function formatDate(date: DateLike): string {
+	if (typeof date === 'string' && /^\d{4}$/.test(date)) return date
+
 	date = hydrateDate(date)
 
 	if (isPresent(date)) return 'Present'
